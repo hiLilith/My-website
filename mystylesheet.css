@@ -2003,17 +2003,6 @@ details[open] > summary .entry-action::before { content: "Close entry"; }
 .entry-action::after { content: " ↗"; display: inline-block; margin-inline-start: .3em; }
 details[open] > summary .entry-action::after { content: " ↖"; }
 
-@media (min-width: 900px) {
-    html { scroll-padding-top: 6.5rem; }
-
-    .site-header {
-        position: sticky;
-        z-index: 10;
-        top: 0;
-        background: var(--grain), #f4ecdf;
-    }
-}
-
 @media (prefers-reduced-motion: no-preference) {
     .section-arrival:not(:focus-within) {
         animation: section-fade 620ms ease-out;
@@ -2240,6 +2229,176 @@ details[open] > summary .entry-action::after { content: " ↖"; }
 /* Avoid a second image entrance shifting the stationary art under its petal layers. */
 .section-arrival .about-collage img { animation: none; }
 
+/* The frame and botanical crops share the same corner coordinates. */
+.botanical-chapters { position: relative; }
+
+.botanical-frame {
+    --botanical-cap: clamp(1.625rem, 3.8vw, 3.5rem);
+    position: absolute;
+    inset: 0 -.5rem;
+    pointer-events: none;
+}
+
+.botanical-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-inline: 3px double #8c715348;
+}
+
+.botanical-flower {
+    position: absolute;
+    background-image: url("assets/botanical-frame.png");
+    background-position: var(--crop-position, 0 0);
+    background-size: var(--crop-scale, 100%) auto;
+    background-repeat: no-repeat;
+    filter: grayscale(1) sepia(.55) brightness(1.32);
+    mix-blend-mode: multiply;
+    opacity: .54;
+}
+
+.botanical-flower-top,
+.botanical-flower-bottom {
+    block-size: var(--botanical-cap);
+    transform: translateX(-50%);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.botanical-flower-top {
+    --crop-position: 39% top;
+    --crop-scale: 258%;
+    aspect-ratio: 408 / 224;
+    inset-inline-start: 34%;
+    inset-block-end: 100%;
+}
+
+.botanical-flower-bottom {
+    --crop-position: 63% bottom;
+    --crop-scale: 250.5%;
+    aspect-ratio: 420 / 280;
+    inset-inline-start: 67%;
+    inset-block-start: 100%;
+}
+
+.botanical-flower-side { display: none; }
+
+@media (min-width: 76rem) {
+    .botanical-chapters {
+        --botanical-unit: min(.7px, calc((100vw - 1092px) / 420));
+        margin-block: max(5rem, calc(220 * var(--botanical-unit) + 1.5rem));
+    }
+
+    .botanical-frame { inset-block: -14px -10px; }
+
+    .botanical-frame::before { border-block: 3px double #8c715348; }
+
+    /* Each crop pins the original image's frame line onto the page frame. */
+    .botanical-flower {
+        inline-size: calc(var(--crop-width) * var(--botanical-unit));
+        block-size: calc(var(--crop-height) * var(--botanical-unit));
+        background-size: calc(1052 * var(--botanical-unit)) calc(1495 * var(--botanical-unit));
+        background-position: calc(-1 * var(--crop-x) * var(--botanical-unit)) calc(-1 * var(--crop-y) * var(--botanical-unit));
+        mask-image:
+            linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+            linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+        mask-composite: intersect;
+    }
+
+    .botanical-flower-side { display: block; }
+
+    .botanical-flower-left-top,
+    .botanical-flower-left-middle,
+    .botanical-flower-left-bottom {
+        inset-inline-start: calc(-1 * var(--anchor-x) * var(--botanical-unit));
+    }
+
+    .botanical-flower-right-top,
+    .botanical-flower-right-middle,
+    .botanical-flower-right-bottom {
+        inset-inline-end: calc((var(--anchor-x) - var(--crop-width)) * var(--botanical-unit));
+    }
+
+    .botanical-flower-left-top,
+    .botanical-flower-right-top {
+        inset-block-start: calc(-1 * var(--anchor-y) * var(--botanical-unit));
+    }
+
+    .botanical-flower-left-bottom,
+    .botanical-flower-right-bottom {
+        inset-block-end: calc((var(--anchor-y) - var(--crop-height)) * var(--botanical-unit));
+    }
+
+    .botanical-flower-left-top {
+        --crop-x: 0;
+        --crop-y: 0;
+        --crop-width: 352;
+        --crop-height: 700;
+        --anchor-x: 202;
+        --anchor-y: 199;
+    }
+
+    .botanical-flower-right-top {
+        --crop-x: 680;
+        --crop-y: 0;
+        --crop-width: 372;
+        --crop-height: 565;
+        --anchor-x: 170;
+        --anchor-y: 199;
+    }
+
+    .botanical-flower-left-middle {
+        --crop-x: 0;
+        --crop-y: 670;
+        --crop-width: 312;
+        --crop-height: 510;
+        --anchor-x: 213;
+        inset-block-start: 44%;
+    }
+
+    .botanical-flower-right-middle {
+        --crop-x: 728;
+        --crop-y: 550;
+        --crop-width: 324;
+        --crop-height: 425;
+        --anchor-x: 123;
+        inset-block-start: 37%;
+    }
+
+    .botanical-flower-left-bottom {
+        --crop-x: 0;
+        --crop-y: 1165;
+        --crop-width: 308;
+        --crop-height: 330;
+        --anchor-x: 215;
+        --anchor-y: 125;
+    }
+
+    .botanical-flower-right-bottom {
+        --crop-x: 668;
+        --crop-y: 966;
+        --crop-width: 384;
+        --crop-height: 529;
+        --anchor-x: 185;
+        --anchor-y: 324;
+    }
+
+    .botanical-flower-top {
+        --crop-x: 275;
+        --crop-y: 0;
+        --crop-width: 365;
+        --crop-height: 224;
+        inset-block: calc(-199 * var(--botanical-unit)) auto;
+    }
+
+    .botanical-flower-bottom {
+        --crop-x: 370;
+        --crop-y: 1215;
+        --crop-width: 420;
+        --crop-height: 230;
+        inset-block: calc(100% - 75 * var(--botanical-unit)) auto;
+    }
+}
+
 /* Cross-referenced workshop evidence: native disclosures stay repeatable. */
 .figure-ref {
     color: var(--accent);
@@ -2254,8 +2413,11 @@ details[open] > summary .entry-action::after { content: " ↖"; }
     outline-offset: 4px;
 }
 .figure-ref:target { background: #d9c3a766; }
-.figure-ref, .evidence-figure { scroll-margin-top: 8rem; }
-.week-six-evidence > .entry-body { max-width: none; }
+.figure-ref, .evidence-figure { scroll-margin-top: 1.5rem; }
+.week-six-evidence > .entry-body,
+.week-eight-evidence > .entry-body,
+.week-nine-evidence > .entry-body,
+.week-ten-evidence > .entry-body { max-width: none; }
 .evidence-help { margin: 1.4rem 0 .6rem; color: var(--muted); font-size: .85rem; }
 .evidence-figure {
     border-top: 1px solid var(--line);
@@ -2285,6 +2447,7 @@ details[open] > summary .entry-action::after { content: " ↖"; }
 .evidence-figure .figure-panel { padding: .25rem .5rem 1.25rem; }
 .figure-panel figure { margin: 0; }
 .figure-panel img { display: block; width: 100%; height: auto; border: 1px solid #89795b44; }
+.figure-panel video { display: block; max-width: 100%; max-height: 75vh; margin-inline: auto; }
 .figure-panel figcaption {
     margin-top: .65rem;
     text-align: center;
@@ -2312,10 +2475,231 @@ details[open] > summary .entry-action::after { content: " ↖"; }
 }
 @media (max-width: 640px) {
     .evidence-figure > summary { grid-template-columns: 3.75rem minmax(0, 1fr) 1.75rem; gap: .5rem; font-size: .95rem; }
-    .figure-ref, .evidence-figure { scroll-margin-top: 10rem; }
+    .figure-ref, .evidence-figure { scroll-margin-top: 1.5rem; }
 }
 /* Cross-reference and keyboard navigation reveal content without an entrance delay. */
 #week-6[data-pointer-toggle="false"] > .entry-body,
-.week-six-evidence[data-pointer-toggle="false"] > .entry-body {
+#week-8[data-pointer-toggle="false"] > .entry-body,
+#week-9[data-pointer-toggle="false"] > .entry-body,
+#week-10[data-pointer-toggle="false"] > .entry-body,
+.week-six-evidence[data-pointer-toggle="false"] > .entry-body,
+.week-eight-evidence[data-pointer-toggle="false"] > .entry-body,
+.week-nine-evidence[data-pointer-toggle="false"] > .entry-body,
+.week-ten-evidence[data-pointer-toggle="false"] > .entry-body {
     animation: none;
+}
+
+/* Botanical journal. The paper sheets sit above the decorative border. */
+#weekly-reflections {
+    isolation: auto;
+    --note-paper: #f1e6d2;
+    background: var(--grain), var(--note-paper);
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 8vw, 7.5rem) clamp(6rem, 11vw, 10rem);
+}
+#weekly-reflections::after { display: none; }
+#weekly-reflections::before {
+    display: none;
+}
+.journal-botanical {
+    position: absolute;
+    inset: 0 -2rem -2rem;
+    overflow: visible;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+}
+.journal-botanical img { position: absolute; height: auto; }
+.journal-floral-left {
+    left: 0;
+    bottom: 0;
+    width: 58%;
+    opacity: .84;
+    mask-image: radial-gradient(ellipse at 42% 52%, #000 45%, #000f 60%, #000d 76%, #0009 92%, #0006 110%),
+                linear-gradient(to bottom, transparent, #0006 4%, #000c 10%, #000 22%, #000 82%, #000f 92%, #000c 97%, #0006);
+    mask-composite: intersect;
+}
+.journal-floral-right {
+    right: 0;
+    top: 1rem;
+    width: 47%;
+    opacity: .84;
+    /* Preserve the flower centres, with a gradual fade around the perimeter. */
+    mask-image: radial-gradient(ellipse at 80% 45%, #000 35%, #000f 55%, #000d 74%, #000a 94%, #0006 115%),
+                linear-gradient(to bottom, transparent, #0006 4%, #000c 11%, #000 24%, #000 82%, #000e 91%, #000a 97%, #0006),
+                linear-gradient(to right, transparent 50%, #000 59%),
+                linear-gradient(to bottom, transparent 23%, #000 29%);
+    mask-composite: intersect, intersect, add;
+}
+#weekly-reflections .journal-masthead,
+#weekly-reflections .workshop-notes { position: relative; z-index: 1; }
+#weekly-reflections .workshop-notes { z-index: auto; }
+#weekly-reflections .journal-masthead {
+    margin: 0 0 1.8rem;
+    padding: 0 0 1.4rem;
+    border-top: 0;
+    border-bottom: 1px solid #aa927258;
+}
+#weekly-reflections .journal-edition {
+    justify-content: flex-start;
+    gap: .6rem 1.5rem;
+    font-size: .62rem;
+    letter-spacing: .04em;
+}
+#weekly-reflections .chapter-title {
+    margin-block: 1rem .5rem;
+    font-size: clamp(2.4rem, 4.8vw, 4rem);
+    line-height: 1.15;
+}
+#weekly-reflections .workshop-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+}
+#weekly-reflections .workshop-note {
+    position: relative;
+    z-index: 1;
+    grid-column: auto;
+    align-self: stretch;
+    border-color: #b8a08066;
+    border-image: url("assets/reflection-frame.png") 292 310 126 130 fill / 3rem 3.25rem 1.25rem 1.25rem stretch;
+    background: var(--grain), #f4e9d5;
+    box-shadow: 0 2px 5px #73573813;
+}
+#weekly-reflections .workshop-note > summary {
+    grid-template-columns: minmax(0, 1fr) 2rem;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    align-content: start;
+    gap: .65rem 1rem;
+    padding: 1.6rem 1.9rem;
+    min-height: 11rem;
+    height: 100%;
+    font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+    line-height: 1.3;
+}
+#weekly-reflections .workshop-note > summary > span:nth-child(2) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    grid-column: 1;
+    grid-row: 2;
+}
+#weekly-reflections .week { font-size: .59rem; letter-spacing: .12em; }
+#weekly-reflections .expand {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 1.1rem;
+    border-color: #887456;
+    background: transparent;
+    transition: none;
+}
+#weekly-reflections .entry-action { font-size: .62rem; }
+#weekly-reflections .workshop-note > summary:focus-visible {
+    outline: 2px solid #695741;
+    outline-offset: 5px;
+}
+#weekly-reflections .workshop-note[open] {
+    grid-column: 1 / -1;
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+#weekly-reflections .workshop-note[open] > summary {
+    padding: 0 0 1.3rem;
+    min-height: auto;
+    height: auto;
+}
+#weekly-reflections .workshop-note[open] .entry-body {
+    max-width: 65ch;
+    margin-inline: auto;
+    padding-top: 1.8rem;
+    columns: auto;
+    animation: none;
+    line-height: 1.85;
+}
+#weekly-reflections .entry-body h3 { line-height: 1.4; }
+#weekly-reflections .entry-body a { overflow-wrap: anywhere; }
+#weekly-reflections .entry-action::after { transition: none; }
+.journal-tailpiece {
+    z-index: 1;
+    align-self: center;
+    justify-self: center;
+    position: relative;
+    width: 9rem;
+    height: 10rem;
+    overflow: visible;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+}
+.journal-butterfly {
+    display: block;
+    position: absolute;
+    width: 5rem;
+    aspect-ratio: 1;
+    pointer-events: none;
+}
+.journal-butterfly-green { top: 0; right: 0; }
+.journal-butterfly-pink { bottom: 0; left: 0; width: 6rem; aspect-ratio: 66 / 53; }
+.journal-butterfly-art { display: block; position: absolute; inset: 0; overflow: hidden; }
+.journal-butterfly-art img { position: absolute; max-width: none; height: auto; }
+.journal-butterfly-green .journal-butterfly-art {
+    clip-path: polygon(54% 0, 77% 0, 84% 28%, 100% 43%, 100% 73%, 80% 91%, 53% 100%, 28% 100%, 10% 78%, 0 57%, 0 44%, 44% 39%, 48% 15%);
+}
+.journal-butterfly-green img { width: 222.4%; left: -85.3%; top: -113.3%; }
+.journal-butterfly-pink .journal-butterfly-art {
+    clip-path: polygon(0 0, 30% 0, 48% 27%, 54% 43%, 78% 32%, 100% 35%, 100% 73%, 83% 100%, 50% 100%, 42% 78%, 18% 86%, 0 70%);
+}
+.journal-butterfly-pink img { width: 174.55%; left: -33.33%; top: -184.15%; }
+.journal-tailpiece.has-flight > .journal-butterfly { opacity: 0; }
+.journal-butterfly-swarm {
+    position: fixed;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    overflow: hidden;
+}
+.journal-butterfly-swarm[hidden] { display: none; }
+.journal-butterfly-swarm > .journal-butterfly {
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 3.2rem;
+    opacity: .88;
+}
+.journal-butterfly-swarm > .journal-butterfly-pink { width: 3.8rem; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .journal-butterfly[data-flying="true"] .journal-butterfly-art {
+        animation: journal-wingbeat 240ms cubic-bezier(.45, 0, .55, 1) infinite alternate;
+    }
+    .journal-butterfly-pink[data-flying="true"] .journal-butterfly-art { animation-delay: -80ms; }
+}
+@keyframes journal-wingbeat {
+    from { transform: perspective(250px) rotateY(-35deg) scaleX(.8); }
+    to { transform: perspective(250px) rotateY(20deg); }
+}
+@media (hover: hover) and (pointer: fine) {
+    #weekly-reflections .workshop-note > summary:hover { color: #614d36; background: #fff9ed40; }
+    #weekly-reflections .workshop-note > summary:active .expand { transform: scale(.96); }
+    #weekly-reflections .workshop-note[open] > summary:active .expand { transform: rotate(45deg) scale(.96); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    #weekly-reflections .workshop-note[data-pointer-toggle="true"] .expand {
+        transition: transform 160ms cubic-bezier(.23, 1, .32, 1);
+    }
+}
+@media (max-width: 700px) {
+    #weekly-reflections { padding: 2rem 1.3rem 5rem; }
+    #weekly-reflections::before { inset: -1rem 0; }
+    #weekly-reflections .workshop-notes { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .journal-botanical { inset: 0 0 -1rem; overflow: visible; }
+    #weekly-reflections .journal-edition { justify-content: center; text-align: center; }
+    #weekly-reflections .workshop-note > summary { padding: 1.5rem; min-height: 10rem; font-size: 1.4rem; }
+    .journal-floral-left { width: 95%; opacity: .65; }
+    .journal-floral-right { width: 72%; top: .5rem; opacity: .65; }
+    .journal-tailpiece { height: 6.5rem; width: 7rem; }
+    .journal-tailpiece .journal-butterfly-green { width: 3.8rem; }
+    .journal-tailpiece .journal-butterfly-pink { width: 4.5rem; }
+}
+@media (min-width: 1200px) {
+    .journal-botanical { inset-inline: -4rem; }
 }
