@@ -1,0 +1,103 @@
+/* Reading layout */
+tw-story {
+  background: #f8f6ee;
+  color: #33483d;
+  font: 18px/1.65 Georgia, serif;
+  padding: 0;
+  min-height: 100vh;
+}
+tw-story::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100vh;
+  background: var(--illustration) center / contain no-repeat;
+  background-color: #f1efe6;
+}
+tw-passage {
+  box-sizing: border-box;
+  position: relative;
+  width: 55%;
+  margin: 0 0 0 45%;
+  min-height: 100vh;
+  padding: 4vh 4vw 4rem;
+  align-content: center;
+}
+tw-link, tw-link.visited { color: var(--accent, #4b8159); }
+tw-link:hover { color: #33483d; }
+/* Undo and redo at the bottom */
+tw-passage > tw-sidebar {
+  position: absolute;
+  inset: auto 0 1rem 0;
+  width: auto;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+tw-sidebar tw-icon { font-size: 1.5rem; }
+
+tw-story[tags~="spring"] {
+  --illustration: url("images/spring.jpg");
+  color: #304d3b;
+  --accent: #4b8159;
+}
+
+tw-story[tags~="summer"] {
+  --illustration: url("images/summer.jpg");
+  color: #294333;
+  --accent: #44764b;
+}
+
+tw-story[tags~="autumn"] {
+  --illustration: url("images/autumn.jpg");
+  color: #584533;
+  --accent: #a35f38;
+}
+
+tw-story[tags~="winter"] {
+  --illustration: url("images/winter.jpg");
+  color: #344858;
+  --accent: #51738a;
+}
+
+tw-story[tags~="city"] {
+  --illustration: url("images/city.jpg");
+  color: #443c37;
+  --accent: #87503e;
+}
+
+tw-story[tags~="forest"] {
+  --illustration: url("images/forest.jpg");
+  color: #304d3b;
+  --accent: #48734e;
+}
+
+tw-story[tags~="river"] {
+  --illustration: url("images/river.jpg");
+  color: #344858;
+  --accent: #416b80;
+}
+
+/* Home page */
+tw-story[tags~="home"] {
+  background: var(--illustration) center / contain no-repeat, #e9eee4;
+  padding: 12vh 1rem;
+}
+tw-story[tags~="home"]::before { display: none; }
+tw-story[tags~="home"] tw-passage {
+  width: min(90%, 650px);
+  min-height: 0;
+  margin: auto;
+  text-align: center;
+  background: rgba(255,253,246,.94);
+  border-radius: 12px;
+}
+/* Small screens */
+@media (max-width: 760px) {
+  tw-story::before { position: relative; display: block; width: 100%; height: 48vh; }
+  tw-passage { width: 100%; margin: 0; min-height: 0; padding: 1.5rem 1.5rem 4rem; }
+}
